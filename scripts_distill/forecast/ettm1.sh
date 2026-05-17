@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+seq_len=96
+model_name=ours
+
+root_path_name=./datasets/ETT-small
+data_path_name=ETTm1.csv
+data_name=ETTm1
+data_type=ETTm1
+
+
+for pred_len in 96
+do
+    python -u distill_forecast.py \
+      --task_name 'long_term_forecast' \
+      --is_training 1 \
+      --root_path $root_path_name \
+      --data_path $data_path_name \
+      --model_id $data_name'_'$seq_len'_'$pred_len-+ \
+      --model $model_name \
+      --data $data_type \
+      --data_name $data_name \
+      --features M \
+      --seq_len $seq_len \
+      --pred_len $pred_len \
+      --enc_in 7 \
+      --e_layers 3 \
+      --n_heads 4 \
+      --d_model 16 \
+      --d_ff 64 \
+      --des 'Exp' \
+      --train_epochs 50 \
+      --itr 1 --batch_size 32 >./logs/LongForecasting/'distill_'$model_name'_'$data_name'_'$seq_len'_'$pred_len.log
+done

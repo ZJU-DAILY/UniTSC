@@ -1,0 +1,15 @@
+fast_pytorch_kmeans==0.2.2
+matplotlib==3.10.8
+numpy==2.4.1
+pandas==3.0.0
+ptflops==0.7.5
+PyYAML==6.0.2
+scikit_learn==1.8.0
+scipy==1.17.0
+sktime==0.38.5
+torch==2.5.1
+torch_geometric==2.7.0
+torcheval==0.0.7
+torchvision==0.20.1
+tqdm==4.67.1
+tsai==0.4.1
